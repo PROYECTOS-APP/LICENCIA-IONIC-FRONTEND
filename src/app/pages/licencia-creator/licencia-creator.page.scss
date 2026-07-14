@@ -1,3 +1,12 @@
+/* ===== FONDO AZUL NOCHE ===== */
+.gradient-bg {
+  --background: linear-gradient(145deg, #0a0e27 0%, #1a1f3d 100%);
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,20 +14,20 @@
 }
 
 .creator-container {
-  padding: 16px;
-  padding-bottom: 140px;
+  padding: 16px 12px 140px 12px;
   max-width: 100%;
   overflow-x: hidden;
 }
 
-// Currency Card
+/* ===== CURRENCY CARD ===== */
 .currency-card {
-  background: rgba(26, 31, 61, 0.95);
+  background: rgba(26, 31, 61, 0.9);
+  backdrop-filter: blur(12px);
   border-radius: 20px;
-  padding: 16px;
+  padding: 18px 16px;
   margin-bottom: 16px;
-  border: 1px solid rgba(255, 107, 0, 0.3);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
 .currency-header {
@@ -28,12 +37,12 @@
   color: #FFFFFF;
   font-size: 15px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .currency-header ion-icon {
   color: #FF6B00;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .currency-buttons {
@@ -43,10 +52,10 @@
 }
 
 .currency-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
-  padding: 14px;
+  padding: 14px 12px;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -56,14 +65,19 @@
   gap: 4px;
 }
 
+.currency-btn:hover {
+  border-color: rgba(255, 107, 0, 0.3);
+  background: rgba(255, 107, 0, 0.05);
+}
+
 .currency-btn.active {
   border-color: #FF6B00;
-  background: rgba(255, 107, 0, 0.2);
-  box-shadow: 0 0 20px rgba(255, 107, 0, 0.15);
+  background: rgba(255, 107, 0, 0.15);
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.1);
 }
 
 .currency-btn ion-icon {
-  font-size: 28px;
+  font-size: 30px;
   color: #FF6B00;
 }
 
@@ -74,31 +88,38 @@
 }
 
 .currency-btn small {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.45);
   font-size: 11px;
 }
 
-// Form Card
+/* ===== FORM CARD ===== */
 .form-card {
-  background: rgba(26, 31, 61, 0.95);
+  background: rgba(26, 31, 61, 0.9);
+  backdrop-filter: blur(12px);
   border-radius: 20px;
-  padding: 18px;
+  padding: 20px 16px;
   margin-bottom: 16px;
-  border: 1px solid rgba(255, 107, 0, 0.2);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 107, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
 }
 
 .form-card h3 {
   color: #FFFFFF;
   font-size: 16px;
-  margin: 0 0 14px 0;
+  margin: 0 0 16px 0;
   display: flex;
   align-items: center;
   gap: 10px;
   font-weight: 600;
 }
 
-// Productos Grid
+.title-icon {
+  font-size: 22px;
+  color: #FF6B00;
+}
+
+/* ===== PRODUCTOS GRID ===== */
 .productos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -106,23 +127,32 @@
 }
 
 .producto-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 14px;
   cursor: pointer;
   transition: all 0.3s ease;
+  position: relative;
 }
 
 .producto-card:hover {
-  border-color: rgba(255, 107, 0, 0.4);
+  border-color: rgba(255, 107, 0, 0.3);
   transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .producto-card.selected {
   border-color: #FF6B00;
-  background: rgba(255, 107, 0, 0.15);
-  box-shadow: 0 0 20px rgba(255, 107, 0, 0.1);
+  background: rgba(255, 107, 0, 0.12);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.08);
+}
+
+.producto-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .producto-card h4 {
@@ -132,20 +162,26 @@
   font-weight: 600;
 }
 
+.check-icon {
+  color: #FF6B00;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
 .producto-card p {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 12px;
-  margin: 0 0 8px 0;
-  line-height: 1.4;
+  margin: 0 0 10px 0;
+  line-height: 1.5;
 }
 
 .producto-card .precio {
   color: #FF6B00;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-// Inputs
+/* ===== INPUTS ===== */
 .input-group {
   position: relative;
   margin-bottom: 14px;
@@ -162,21 +198,45 @@
   z-index: 2;
 }
 
-.custom-input,
+.textarea-icon {
+  top: 18px;
+  transform: none;
+}
+
+.custom-input {
+  --background: #1A1F3D;
+  --border-radius: 14px;
+  --color: #FFFFFF !important;
+  --padding-start: 48px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --highlight-color-focused: #FF6B00;
+  --placeholder-color: rgba(255, 255, 255, 0.4);
+  --placeholder-opacity: 1;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.custom-input .native-input {
+  color: #FFFFFF !important;
+}
+
 .custom-select {
   --background: #1A1F3D;
   --border-radius: 14px;
   --color: #FFFFFF !important;
   --padding-start: 48px;
-  --highlight-color-focused: #FF6B00;
-  --placeholder-color: rgba(255, 255, 255, 0.5);
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --placeholder-color: rgba(255, 255, 255, 0.4);
+  --placeholder-opacity: 1;
+  min-height: 50px;
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.custom-select {
-  --padding-start: 48px;
-  min-height: 50px;
+.custom-select .select-text {
+  color: #FFFFFF !important;
 }
 
 .custom-textarea {
@@ -184,22 +244,39 @@
   --border-radius: 14px;
   --color: #FFFFFF !important;
   --padding-start: 48px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
   width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: 100px;
 }
 
-// ============================================
-// CALENDARIO - MODERNO Y VISIBLE EN AZUL NOCHE
-// ============================================
+.custom-textarea .native-textarea {
+  color: #FFFFFF !important;
+}
+
+.custom-textarea .placeholder-text {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.select-option {
+  color: #FFFFFF;
+}
+
+/* ===== DATETIME ===== */
 .custom-datetime {
   --background: #1A1F3D !important;
   --border-radius: 14px;
   --padding-start: 48px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
   --color: #FFFFFF !important;
-  border: 1px solid rgba(255, 107, 0, 0.3);
+  border: 1px solid rgba(255, 107, 0, 0.25);
   --ion-color-primary: #FF6B00;
   --ion-color-primary-shade: #E05F00;
   --ion-color-primary-tint: #FF8233;
+  width: 100%;
+  min-height: 50px;
 }
 
 .custom-datetime .datetime-text {
@@ -208,10 +285,10 @@
 }
 
 .custom-datetime .datetime-placeholder {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
 }
 
-// Estilos del popup del calendario - VISIBLE EN FONDO OSCURO
+/* ===== CALENDARIO POPOVER ===== */
 ion-datetime {
   --background: #1A1F3D !important;
   --background-rgb: 26, 31, 61 !important;
@@ -219,7 +296,8 @@ ion-datetime {
   --wheel-fade-background: linear-gradient(90deg, transparent, #1A1F3D, transparent) !important;
   --color: #FFFFFF !important;
   border-radius: 20px !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7) !important;
+  --ion-color-primary: #FF6B00;
 }
 
 ion-datetime .datetime-ready {
@@ -243,13 +321,13 @@ ion-datetime .datetime-calendar-day {
 }
 
 ion-datetime .datetime-calendar-day:hover {
-  background: rgba(255, 107, 0, 0.2) !important;
+  background: rgba(255, 107, 0, 0.15) !important;
 }
 
 ion-datetime .datetime-calendar-day.today {
   color: #FF6B00 !important;
   font-weight: 700;
-  background: rgba(255, 107, 0, 0.15) !important;
+  background: rgba(255, 107, 0, 0.12) !important;
   border-radius: 50%;
   border: 2px solid rgba(255, 107, 0, 0.3);
 }
@@ -259,11 +337,11 @@ ion-datetime .datetime-calendar-day.selected {
   color: #FFFFFF !important;
   border-radius: 50%;
   font-weight: 700;
-  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 107, 0, 0.4);
 }
 
 ion-datetime .datetime-calendar-day-label {
-  color: rgba(255, 255, 255, 0.4) !important;
+  color: rgba(255, 255, 255, 0.3) !important;
 }
 
 ion-datetime .datetime-calendar-month-label {
@@ -285,7 +363,7 @@ ion-datetime .datetime-action-button {
 
 ion-datetime .datetime-header {
   background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 ion-datetime .datetime-body {
@@ -294,7 +372,7 @@ ion-datetime .datetime-body {
 
 ion-datetime .datetime-footer {
   background: transparent !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 ion-datetime .datetime-picker {
@@ -323,15 +401,13 @@ ion-datetime .calendar-next-prev {
   color: #FF6B00 !important;
 }
 
-// ============================================
-// CANTIDAD DE LICENCIAS - BOTONES BONITOS
-// ============================================
+/* ===== CANTIDAD ===== */
 .cantidad-section {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 14px;
   padding: 16px;
   margin-bottom: 14px;
-  border: 1px solid rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.12);
 }
 
 .cantidad-header {
@@ -341,7 +417,7 @@ ion-datetime .calendar-next-prev {
   color: #FFFFFF;
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .cantidad-header ion-icon {
@@ -349,32 +425,39 @@ ion-datetime .calendar-next-prev {
   font-size: 20px;
 }
 
+.cantidad-max {
+  margin-left: auto;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 400;
+}
+
 .cantidad-control {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 24px;
 }
 
 .cantidad-btn {
   --background: linear-gradient(135deg, #FF6B00, #E05F00) !important;
   --background-activated: linear-gradient(135deg, #E05F00, #CC5500) !important;
   --border-radius: 50% !important;
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   --box-shadow: 0 4px 20px rgba(255, 107, 0, 0.3) !important;
   --color: #FFFFFF !important;
 }
 
 .cantidad-btn:disabled {
-  --background: rgba(255, 255, 255, 0.1) !important;
+  --background: rgba(255, 255, 255, 0.08) !important;
   --box-shadow: none !important;
   opacity: 0.4;
 }
 
 .cantidad-btn ion-icon {
   color: #FFFFFF !important;
-  font-size: 26px;
+  font-size: 28px;
 }
 
 .cantidad-valor {
@@ -384,40 +467,42 @@ ion-datetime .calendar-next-prev {
 
 .cantidad-valor .numero {
   display: block;
-  font-size: 38px;
+  font-size: 40px;
   font-weight: 700;
   color: #FF6B00;
-  text-shadow: 0 0 30px rgba(255, 107, 0, 0.2);
+  text-shadow: 0 0 30px rgba(255, 107, 0, 0.15);
+  line-height: 1;
 }
 
 .cantidad-valor .texto {
   display: block;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.4);
   font-weight: 500;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .cantidad-range {
-  margin-top: 12px;
+  margin-top: 14px;
   padding: 0 4px;
 }
 
 .cantidad-range ion-range {
-  --bar-background: rgba(255, 255, 255, 0.15);
+  --bar-background: rgba(255, 255, 255, 0.1);
   --bar-background-active: #FF6B00;
   --knob-background: #FF6B00;
   --pin-background: #FF6B00;
   --pin-color: #FFFFFF;
-  --knob-size: 20px;
+  --knob-size: 22px;
+  --pin-font-size: 14px;
 }
 
-// Precios Resumen
+/* ===== PRECIOS RESUMEN ===== */
 .precios-resumen {
   background: rgba(0, 0, 0, 0.25);
   border-radius: 14px;
   padding: 16px;
-  border: 1px solid rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.1);
 }
 
 .precio-item {
@@ -425,7 +510,7 @@ ion-datetime .calendar-next-prev {
   justify-content: space-between;
   align-items: center;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   flex-wrap: wrap;
   gap: 4px;
 }
@@ -435,7 +520,7 @@ ion-datetime .calendar-next-prev {
 }
 
 .precio-item span {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 13px;
 }
 
@@ -450,125 +535,128 @@ ion-datetime .calendar-next-prev {
 }
 
 .precio-item.total {
-  padding-top: 12px;
-  border-top: 2px solid rgba(255, 107, 0, 0.3);
+  padding-top: 14px;
+  border-top: 2px solid rgba(255, 107, 0, 0.2);
   margin-top: 4px;
 }
 
 .precio-item.total span {
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .precio-item.total .total-precio {
   color: #FF6B00;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
+  text-shadow: 0 0 30px rgba(255, 107, 0, 0.1);
 }
 
-// ============================================
-// BOTÓN GENERAR
-// ============================================
+/* ===== BOTÓN GENERAR ===== */
 .button-container {
   margin-top: 20px;
   padding: 0 4px;
   width: 100%;
-  position: relative;
-  z-index: 10;
 }
 
 .generate-button {
   --background: linear-gradient(135deg, #FF6B00, #E05F00) !important;
   --background-activated: linear-gradient(135deg, #E05F00, #CC5500) !important;
   --border-radius: 16px !important;
-  --box-shadow: 0 6px 30px rgba(255, 107, 0, 0.4) !important;
-  height: 56px;
+  --box-shadow: 0 6px 35px rgba(255, 107, 0, 0.35) !important;
+  height: 58px;
   font-size: 16px;
   font-weight: 700;
   width: 100%;
   --color: #FFFFFF !important;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
 .generate-button:disabled {
-  --background: rgba(255, 255, 255, 0.1) !important;
+  --background: rgba(255, 255, 255, 0.06) !important;
   --box-shadow: none !important;
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 .generate-button ion-icon {
-  font-size: 20px;
+  font-size: 22px;
   margin-right: 8px;
   color: #FFFFFF !important;
 }
 
 .generate-button:not(:disabled):active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .button-info {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 12px;
+  margin-top: 14px;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.5);
   font-size: 13px;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border: 1px dashed rgba(255, 255, 255, 0.06);
 }
 
 .button-info ion-icon {
   color: #FF6B00;
-  font-size: 20px;
+  font-size: 22px;
   flex-shrink: 0;
 }
 
-// ============================================
-// RESPONSIVE
-// ============================================
-
+/* ===== RESPONSIVE ===== */
 @media (min-width: 768px) {
   .creator-container {
-    max-width: 750px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 24px;
-    padding-bottom: 120px;
+    padding: 24px 16px 120px 16px;
   }
   
   .productos-grid {
     grid-template-columns: repeat(3, 1fr);
   }
   
+  .form-card {
+    padding: 24px 20px;
+  }
+  
   .generate-button {
-    height: 60px;
+    height: 62px;
     font-size: 18px;
   }
 }
 
 @media (min-width: 1024px) {
   .creator-container {
-    max-width: 900px;
-    padding: 32px;
-    padding-bottom: 100px;
+    max-width: 960px;
+    padding: 32px 20px 100px 20px;
   }
   
   .productos-grid {
     grid-template-columns: repeat(4, 1fr);
   }
+  
+  .form-card {
+    padding: 28px 24px;
+  }
 }
 
 @media (max-width: 480px) {
   .creator-container {
-    padding: 10px;
-    padding-bottom: 120px;
+    padding: 10px 8px 120px 8px;
   }
   
   .form-card {
-    padding: 14px;
+    padding: 14px 12px;
+  }
+  
+  .form-card h3 {
+    font-size: 15px;
   }
   
   .productos-grid {
@@ -576,37 +664,53 @@ ion-datetime .calendar-next-prev {
     gap: 10px;
   }
   
+  .producto-card {
+    padding: 12px;
+  }
+  
+  .producto-card h4 {
+    font-size: 13px;
+  }
+  
   .currency-buttons {
     grid-template-columns: 1fr;
   }
   
+  .currency-btn {
+    padding: 12px;
+  }
+  
   .cantidad-control {
-    gap: 14px;
+    gap: 16px;
   }
   
   .cantidad-btn {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
   }
   
   .cantidad-btn ion-icon {
-    font-size: 22px;
+    font-size: 24px;
   }
   
   .cantidad-valor .numero {
-    font-size: 28px;
+    font-size: 32px;
   }
   
   .precio-item {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 2px;
   }
   
   .precio-item.total {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+  
+  .precio-item.total .total-precio {
+    font-size: 18px;
   }
   
   .generate-button {
@@ -618,20 +722,19 @@ ion-datetime .calendar-next-prev {
     font-size: 12px;
     padding: 10px 14px;
   }
-  
-  ion-datetime {
-    --height: 380px !important;
-  }
 }
 
 @media (max-width: 380px) {
   .creator-container {
-    padding: 6px;
-    padding-bottom: 110px;
+    padding: 6px 4px 110px 4px;
   }
   
   .form-card {
-    padding: 10px;
+    padding: 10px 8px;
+  }
+  
+  .form-card h3 {
+    font-size: 14px;
   }
   
   .productos-grid {
@@ -639,47 +742,72 @@ ion-datetime .calendar-next-prev {
     gap: 8px;
   }
   
-  .currency-btn {
+  .producto-card {
     padding: 10px;
   }
   
-  .currency-btn ion-icon {
-    font-size: 22px;
-  }
-  
-  .currency-btn span {
-    font-size: 12px;
-  }
-  
   .cantidad-valor .numero {
-    font-size: 22px;
+    font-size: 26px;
+  }
+  
+  .cantidad-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .cantidad-btn ion-icon {
+    font-size: 20px;
+  }
+  
+  .currency-btn ion-icon {
+    font-size: 24px;
   }
   
   .generate-button {
     height: 44px;
     font-size: 12px;
   }
+  
+  .precio-item.total .total-precio {
+    font-size: 16px;
+  }
 }
 
-// ============================================
-// ANIMACIONES
-// ============================================
-
+/* ===== ANIMACIONES ===== */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(24px) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .form-card {
-  animation: fadeInUp 0.4s ease-out;
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.form-card:nth-child(1) { animation-delay: 0.05s; }
+.form-card:nth-child(2) { animation-delay: 0.10s; }
+.form-card:nth-child(3) { animation-delay: 0.15s; }
+
+.currency-card {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+  animation-delay: 0.02s;
 }
 
 .generate-button {
-  animation: fadeInUp 0.5s ease-out 0.2s both;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+  animation-delay: 0.20s;
+}
+
+.button-info {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+  animation-delay: 0.25s;
 }

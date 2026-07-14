@@ -37,13 +37,19 @@
 
     <!-- Productos -->
     <div class="form-card">
-      <h3>1. Selecciona un Producto</h3>
+      <h3>
+        <ion-icon name="cube-outline" class="title-icon"></ion-icon>
+        1. Selecciona un Producto
+      </h3>
       <div class="productos-grid">
         <div *ngFor="let producto of productos" 
              class="producto-card" 
              [class.selected]="productoSeleccionado?.id === producto.id"
              (click)="selectProducto(producto)">
-          <h4>{{ producto.nombre }}</h4>
+          <div class="producto-header">
+            <h4>{{ producto.nombre }}</h4>
+            <ion-icon *ngIf="productoSeleccionado?.id === producto.id" name="checkmark-circle" class="check-icon"></ion-icon>
+          </div>
           <p>{{ producto.descripcion }}</p>
           <div class="precio">
             <span *ngIf="moneda === 'USD'">${{ producto.precioBaseUsd }} USD</span>
@@ -55,12 +61,19 @@
 
     <!-- Configuración -->
     <div class="form-card" *ngIf="productoSeleccionado">
-      <h3>2. Configura la Licencia</h3>
+      <h3>
+        <ion-icon name="settings-outline" class="title-icon"></ion-icon>
+        2. Configura la Licencia
+      </h3>
 
       <div class="input-group">
         <ion-icon name="time-outline" class="input-icon"></ion-icon>
         <ion-select [(ngModel)]="tipoLicencia" interface="popover" class="custom-select" placeholder="Selecciona el tipo">
-          <ion-select-option *ngFor="let tipo of tiposLicencia" [value]="tipo">{{ tipo }}</ion-select-option>
+          <ion-select-option *ngFor="let tipo of tiposLicencia" [value]="tipo">
+            <div class="select-option">
+              <span>{{ tipo }}</span>
+            </div>
+          </ion-select-option>
         </ion-select>
       </div>
 
@@ -78,11 +91,12 @@
         </ion-datetime>
       </div>
 
-      <!-- Cantidad de licencias - MEJORADO -->
+      <!-- Cantidad de licencias -->
       <div class="cantidad-section">
         <div class="cantidad-header">
           <ion-icon name="copy-outline"></ion-icon>
           <span>Cantidad de licencias</span>
+          <span class="cantidad-max">Máx. 100</span>
         </div>
         <div class="cantidad-control">
           <ion-button (click)="disminuirCantidad()" [disabled]="cantidadLicencias <= 1" class="cantidad-btn" shape="round">
@@ -109,7 +123,7 @@
           <span>Precio unitario:</span>
           <strong>{{ precioUnitarioFormateado }}</strong>
         </div>
-        <div class="precio-item">
+        <div class="precio-item" *ngIf="descuentoPorcentaje > 0">
           <span>Descuento ({{ descuentoPorcentaje }}%):</span>
           <strong class="descuento">-{{ descuentoFormateado }}</strong>
         </div>
@@ -122,7 +136,10 @@
 
     <!-- Datos del Cliente -->
     <div class="form-card" *ngIf="productoSeleccionado">
-      <h3>3. Datos del Cliente</h3>
+      <h3>
+        <ion-icon name="person-outline" class="title-icon"></ion-icon>
+        3. Datos del Cliente
+      </h3>
 
       <div class="input-group">
         <ion-icon name="person-outline" class="input-icon"></ion-icon>
@@ -140,7 +157,7 @@
       </div>
 
       <div class="input-group">
-        <ion-icon name="document-text-outline" class="input-icon"></ion-icon>
+        <ion-icon name="document-text-outline" class="input-icon textarea-icon"></ion-icon>
         <ion-textarea [(ngModel)]="notas" placeholder="Notas adicionales" rows="3" class="custom-textarea"></ion-textarea>
       </div>
     </div>
@@ -162,7 +179,7 @@
       </ion-button>
       <div class="button-info" *ngIf="!productoSeleccionado && !isLoading">
         <ion-icon name="information-circle-outline"></ion-icon>
-        <span>Selecciona un producto para habilitar</span>
+        <span>Selecciona un producto para habilitar la generación</span>
       </div>
     </div>
   </div>

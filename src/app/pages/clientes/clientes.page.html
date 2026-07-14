@@ -27,21 +27,26 @@
   </div>
 
   <div *ngIf="isLoading" class="loading-container">
-    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+    <p>Cargando licencias...</p>
   </div>
 
   <div *ngIf="!isLoading && licencias.length === 0" class="empty-container">
-    <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+    <div class="logo-frame">
+      <div class="logo-circle-empty">
+        <img src="assets/icon/logo.png" alt="Logo" class="logo-empty">
+      </div>
+    </div>
     <h3>No hay licencias generadas</h3>
-    <p>Comienza creando tu primera licencia</p>
+    <p>Comienza creando tu primera licencia para tus clientes</p>
     <ion-button (click)="goToCrearLicencia()" class="empty-button">
-      <ion-icon name="add-outline" slot="start"></ion-icon>
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
       Crear Licencia
     </ion-button>
   </div>
 
   <div *ngIf="!isLoading && licencias.length > 0" class="licencias-container">
-    <ion-card *ngFor="let licencia of licencias" class="licencia-card">
+    <ion-card *ngFor="let licencia of licencias; let i = index" class="licencia-card" [class]="'card-' + (i % 4)">
       <!-- Header con código -->
       <div class="card-header">
         <div class="codigo-info">

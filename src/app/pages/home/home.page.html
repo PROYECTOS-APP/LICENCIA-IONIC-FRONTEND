@@ -2,7 +2,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button color="light"></ion-menu-button>
     </ion-buttons>
     <ion-title>Dashboard</ion-title>
   </ion-toolbar>
@@ -12,7 +12,7 @@
 <ion-menu side="start" menuId="first" contentId="main-content" type="overlay">
   <ion-header>
     <ion-toolbar color="primary">
-      <ion-title>Menu</ion-title>
+      <ion-title>Menú</ion-title>
       <ion-buttons slot="end">
         <ion-button (click)="closeMenu()">
           <ion-icon name="close-outline"></ion-icon>
@@ -22,11 +22,12 @@
   </ion-header>
   <ion-content>
     <div class="menu-profile">
-      <div class="menu-avatar">
-        <img [src]="user?.avatar || 'assets/icon/avatar-default.png'" alt="Avatar">
-      </div>
-      <h3>{{ user?.nombre || 'Usuario' }}</h3>
-      <p>{{ user?.email || '' }}</p>
+    <div class="menu-avatar">
+  <!-- Ruta correcta para Ionic: assets/icon/perfil.png -->
+  <img [src]="user?.avatar || 'assets/perfil.png'" alt="Avatar">
+</div>
+<h3>{{ user?.nombre || 'Usuario' }}</h3>
+<p>{{ user?.email || '' }}</p>
     </div>
     <ion-list lines="none">
       <ion-item (click)="navigateAndClose('crear-licencia')" detail="false" button>
@@ -43,11 +44,11 @@
       </ion-item>
       <ion-item (click)="navigateAndClose('estadisticas')" detail="false" button>
         <ion-icon name="bar-chart-outline" slot="start" color="primary"></ion-icon>
-        <ion-label>Estadisticas</ion-label>
+        <ion-label>Estadísticas</ion-label>
       </ion-item>
       <ion-item (click)="logoutAndClose()" detail="false" button>
         <ion-icon name="exit-outline" slot="start" color="danger"></ion-icon>
-        <ion-label>Cerrar Sesion</ion-label>
+        <ion-label>Cerrar Sesión</ion-label>
       </ion-item>
     </ion-list>
   </ion-content>
@@ -56,7 +57,8 @@
 <!-- ====== CONTENIDO PRINCIPAL ====== -->
 <ion-content id="main-content" class="gradient-bg">
   <div *ngIf="isLoading" class="loading-container">
-    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <ion-spinner name="crescent" color="light"></ion-spinner>
+    <p>Cargando dashboard...</p>
   </div>
 
   <div *ngIf="!isLoading">
@@ -71,12 +73,13 @@
       
       <div class="welcome-card">
         <div class="user-avatar">
-          <img [src]="user?.avatar || 'assets/icon/avatar-default.png'" alt="Avatar">
+          <!-- RUTA CORREGIDA: assets/icon/perfil.png -->
+          <img [src]="user?.avatar || 'assets/icon/perfil.png'" alt="Avatar">
         </div>
         <div class="welcome-text">
           <h2>{{ getSaludo() }},</h2>
           <h1>{{ user?.nombre || 'Usuario' }}!</h1>
-          <p>¿Que deseas hacer hoy?</p>
+          <p>¿Qué deseas hacer hoy?</p>
         </div>
       </div>
     </div>
@@ -138,9 +141,9 @@
       </div>
     </div>
 
-    <!-- Acciones rapidas -->
+    <!-- Acciones rápidas -->
     <div class="actions-section">
-      <h3>Acciones Rapidas</h3>
+      <h3>Acciones Rápidas</h3>
       <div class="actions-grid">
         <div class="action-card" (click)="navigateTo('crear-licencia')">
           <div class="action-icon primary-gradient">
@@ -171,17 +174,17 @@
             <ion-icon name="stats-chart-outline"></ion-icon>
           </div>
           <h4>Ver Reportes</h4>
-          <p>Estadisticas</p>
+          <p>Estadísticas</p>
         </div>
       </div>
     </div>
 
-    <!-- Ultimas licencias y alertas -->
+    <!-- Últimas licencias y alertas -->
     <div class="info-section">
       <div class="info-card">
         <div class="info-header">
           <ion-icon name="document-text-outline"></ion-icon>
-          <h3>Ultimas Licencias</h3>
+          <h3>Últimas Licencias</h3>
           <ion-button fill="clear" size="small" (click)="navigateTo('clientes')">Ver todas</ion-button>
         </div>
         <div class="licencias-list">
@@ -196,6 +199,7 @@
             <div class="licencia-date">{{ licencia.fecha }}</div>
           </div>
           <div *ngIf="ultimasLicencias.length === 0" class="empty-list">
+            <ion-icon name="document-text-outline" class="empty-icon"></ion-icon>
             <p>No hay licencias registradas</p>
           </div>
         </div>
@@ -219,8 +223,11 @@
             </div>
           </div>
           <div *ngIf="alertasRecientes.length === 0" class="empty-list">
+            <ion-icon name="notifications-outline" class="empty-icon"></ion-icon>
             <p>No hay alertas activas</p>
-            <ion-button fill="clear" size="small" (click)="navigateTo('alertas')">Crear alerta</ion-button>
+            <ion-button fill="clear" size="small" (click)="navigateTo('alertas')" class="empty-btn">
+              Crear alerta
+            </ion-button>
           </div>
         </div>
       </div>
